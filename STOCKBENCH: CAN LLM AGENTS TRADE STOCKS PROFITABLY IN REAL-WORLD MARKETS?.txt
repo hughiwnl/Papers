@@ -1,0 +1,198 @@
+https://arxiv.org/pdf/2510.02209
+
+page 1:
+- stockbench: Agents receive daily market signals—
+including prices, fundamentals, and news—and must make sequential buy, sell, or
+hold decisions. Performance is assessed using financial metrics such as cumulative
+return, maximum drawdown, and the Sortino ratio
+
+- LLMS have mostly been used for software engineering, but finance
+related things have mainly remained untouched. It can answer basic finance
+questions but it lacks in the trading department
+
+- What is the Sortino Ratio?
+The Sortino ratio tells you how much good return you get for each unit of bad risk (where "bad risk" means only the times your investment drops below a target, like 0%).
+Example
+Suppose you invest in a stock for 4 years and get these yearly returns:
+Year 1: +10%
+Year 2: -5%
+Year 3: +8%
+Year 4: +2%
+Let's say your target return is 0% (you just want to avoid losing money).
+Step 1: Find the average return
+Average return = (10% + (-5%) + 8% + 2%) / 4 = 3.75%
+Step 2: Find the downside deviation
+Only look at years where return < 0% (here, only Year 2: -5%).
+Downside deviation is like standard deviation, but only for negative returns:
+Downside deviation = sqrt((-5%)^2 / 4) = sqrt(25 / 4) = 2.5%
+Step 3: Calculate the Sortino ratio
+Sortino ratio = (3.75% - 0%) / 2.5% = 1.5
+What does this mean, simply?
+A higher Sortino ratio means you are getting more return for each unit of downside risk ("bad" risk).
+If the ratio is 1.5, it means for every 1% of bad risk, you are earning 1.5% of return.
+It only cares about the risk of losing money, not the risk of making more than your target.
+
+-  STOCKBENCH is designed to be: (1) Realistic. Agents receive daily
+market signals including prices, company fundamentals, and news headlines, reflecting real-world
+trading contexts. (2) Continuous. Agents must make sequential daily trading decisions (buy,
+sell, or hold) over a multi-month horizon, mirroring the iterative nature of investment strategies.
+(3) Contamination-Free. The benchmark is instantiated using recent market data from March 2025
+to July 2025 and will be continuously updated to avoid overlap with the training corpora of contemporary LLMs. Performance is evaluated using key financial metrics such as cumulative return,
+maximum drawdown, and the Sortino ratio, providing a direct and quantitative assessment of trading
+success.
+
+- While an LLM might have learned general patterns from old historical
+ data or news during its training, the benchmark carefully uses recent,
+  unseen data (from after the model’s training cutoff) for its real tests,
+   so the agent can’t just recall the answer or “cheat.”
+-trained on past data, passed in new data that isnt in the llm yet so it cant cheat, 
+and it has to predict. (uses gpt, claude, etc)
+
+- Context window: This is the amount of “memory” a language model has—it can “see” up to 32,768 tokens (roughly words and punctuation) at once when making a prediction or deciding what to say next.
+Bigger context = more information the model can use at one time.
+Decoded with official recommended settings: When running the model, they use the settings that the creators (like OpenAI) say are best for getting good results, rather than random or experimental configurations.
+Optimized for the task: By doing both the above, they make sure every model is set up to do its best on the benchmark.
+In short:
+They give every model a very large “window of memory” and set it up in the best possible way, so the results are fair and reliable.
+
+- What is Maximum Drawdown?
+
+Maximum drawdown is a way to measure the biggest drop in the value of an investment or portfolio from its highest point to its lowest point before it recovers. In simple terms, it tells you the worst loss you could have experienced if you bought at the peak and sold at the lowest point during a certain time.
+
+Simple Example
+
+Imagine you invest $100 in a stock. Over time, the stock price goes up to $150 (your peak). Then, the price falls to $120 (the lowest point after the peak). The maximum drawdown is the percentage drop from $150 to $120.
+
+Calculate it like this:
+
+Max Drawdown = (120 - 150) / 150 = -30 / 150 = -0.20 = -20%
+
+This means the biggest loss you faced was 20% of your investment value during that period.
+
+Why It Matters
+
+It shows the worst-case loss you might face.
+
+Helps investors understand the risk of an investment.
+
+Useful to compare how risky different investments or strategies are.
+
+- Downside deviation is a measure of risk that looks only at the negative returns—specifically, how much an investment's returns fall below a certain target or minimum acceptable return (MAR). Unlike standard deviation, which considers all volatility (both up and down), downside deviation focuses only on the 'bad' volatility: the times when returns are less than your target.
+
+How Do You Calculate Downside Deviation?
+Here’s a step-by-step way to calculate downside deviation:
+
+Choose a minimum acceptable return (MAR): This is usually a target return or a risk-free rate (like a government bond).
+
+For each period, find the difference between the actual return and the MAR.
+
+If the return is above the MAR, count it as zero. If it’s below, keep the negative value.
+
+Square each of these negative differences.
+
+Add up all the squared negative differences.
+
+Divide by the number of periods (N).
+
+Take the square root of that result.
+
+Why Is This Useful?
+It helps measure risk by focusing only on losses, not gains.
+
+Used in the Sortino ratio to show how much return you get for each unit of downside risk.
+
+- Sortino Ratio
+
+What it is: A measure of risk-adjusted return that compares how much return you get for every unit of ‘bad risk’ (downside volatility), instead of all volatility.
+
+What it's used for: It evaluates how well an investment performs relative to only its negative movements (losses), ignoring positive swings. The higher the Sortino ratio, the better the investment is at delivering returns while minimizing the risk of losses.
+
+- Z-Score
+
+The z-score is a way to normalize scores so different metrics can be compared fairly.
+
+It measures how far a value is from the mean, in terms of standard deviations.
+
+For example:
+z = (value – mean) / standard deviation
+
+High positive z-score: much better than average
+Low/negative z-score: worse than average
+
+By converting each metric to a z-score, the composite rank can fairly combine them—even if they are on very different scales.
+
+- What does it mean that “best-performing agents limit drawdowns to around −11% to −14%, compared to the baseline’s −15.2%”?
+
+The maximum drawdown measures the worst drop in value an agent experiences.
+
+The baseline (simple buy-and-hold strategy) had a worst-case loss of −15.2%.
+
+The best LLM trading agents had smaller losses (between −11% and −14%).
+
+This means the top agents keep losses smaller during big market downturns, showing better risk management than just holding the stock.
+
+What does “Reasoning model does not guarantee better performance” mean?
+
+Some models are “reasoning-tuned,” meaning they’re optimized for tasks involving logic, math, or coding.
+
+In theory, we might expect models with strong reasoning skills to make better trading decisions.
+
+However, in practice, these reasoning-tuned models do not always trade better than “instruction-tuned” models (which are optimized for following direct commands).
+
+Example: For a specific case, Qwen3-235B-Ins (instruction-tuned) had a lower worst-case loss (−11.2%) than Qwen3-235B-Think (reasoning-tuned), which had a drawdown of −14.9%.
+
+What’s the main takeaway?
+
+Good reasoning skills in math and coding do not guarantee better results in trading, because financial markets are unpredictable and noisy.
+
+Being good at “reasoning” doesn’t automatically mean a model will make better decisions in real-world trading.
+
+This suggests there is a difference between being able to reason through problems and being able to make consistently smart decisions in complex, real-life environments like stock trading.
+
+- Adding more assets makes trading tasks harder for LLM agents.
+
+Larger models cope with this challenge much better than smaller ones—they stay more stable and achieve better returns when trading across many stocks at once.
+
+This suggests using bigger, more advanced models is beneficial when scaling up portfolio size in AI-driven trading.
+
+Overview of Agent Errors in Trading:
+
+When AI agents trade stocks, they sometimes make mistakes. The study found two main types of errors:
+
+Arithmetic Error: The agent messes up the math when calculating how many shares to buy or sell, given the budget and the stock price.
+
+Schema Error: The agent's output doesn’t match the required JSON format, so the trading system can't read it properly.
+
+Comparison between Model Types:
+
+Thinking Models:
+These are models tuned to be better at reasoning (like solving math problems).
+
+They make fewer arithmetic errors, meaning they do the math for trades more correctly.
+
+This matches their strong performance in math reasoning tasks.
+
+Instruct Models:
+These are designed mainly to follow instructions.
+
+They make more arithmetic errors (do the math wrong more often).
+
+Schema Errors:
+
+Thinking models make more schema errors—meaning they mess up the required format (e.g., JSON).
+
+Why? Thinking models tend to “overthink” and produce more complicated outputs, which can stray from the simple format expected. This leads to parsing failures.
+
+Main Takeaway:
+
+Thinking models are better at math, so they calculate trades more accurately.
+
+But they sometimes make their answers too complex, leading to format errors.
+
+Instruction models follow formats better, but aren’t as strong in math calculations.
+
+This tradeoff means picking a model depends on whether you care more about mathematical correctness or strict format compliance.
+
+- during the downturn period, all the LLM agents failed to outperform
+the passive baseline, while in the upturn period, most LLM agents surpass the baseline. This indicates that LLM agents may struggle to navigate bearish markets, highlighting a key area for future
+improvement.
